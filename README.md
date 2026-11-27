@@ -26,7 +26,7 @@ Built and maintained by [Bifro Tech Inc.](https://bifro.ca)
 ## Quick start
 
 ```bash
-git clone https://github.com/bifro/campaign-profit-calculator.git
+git clone https://github.com/ag016/campaign-profit-calculator.git
 cd campaign-profit-calculator
 npm test        # funnel, break-even, scaling, invalid input
 npm run check   # no secrets, no network calls, no dangling DOM ids
@@ -74,9 +74,9 @@ directly.
 Every page shares one header and one footer, both driven by
 [config.js](config.js).
 
-1. Replace `assets/bifro-logo-dark.png` with your own wordmark. Use a
-   transparent PNG or SVG, roughly 3:1 wide, with light artwork for the dark
-   interface. Keep the filename, or point `brand.logo` at the new path.
+1. Replace `assets/bifro-logo-light.png` with your own wordmark. Use a
+   transparent PNG or SVG, roughly 3:1 wide, with dark artwork for the light
+   paper background. Keep the filename, or point `brand.logo` at the new path.
 2. Set `brand.logo` to that path. An empty string hides the image and leaves the
    product name in place.
 3. Update `brand.logoAlt` so screen readers announce the right name.
@@ -86,11 +86,37 @@ Every page shares one header and one footer, both driven by
 
 The markup is in `index.html`. Header and footer elements carry `data-config`
 hooks that `app.js` fills from `config.js`, so a rebrand rarely touches HTML. For
-a light-background fork, point `brand.logo` at
-`assets/bifro-logo-light.png` and invert the CSS tokens in `:root`.
+a dark fork, point `brand.logo` at
+`assets/bifro-logo-dark.png` and flip the CSS tokens in `:root`.
 
 The Bifro name and logo are trademarks. If you deploy a fork, replace them with
 your own unless you are Bifro.
+
+## Theme and palette
+
+The clay palette — `#f8eee4` paper, `#2c1609` ink,
+`#a8481c` accent — is a starting point, not a fixed brand. Every visual token sits at the top of
+[`styles.css`](styles.css) in `:root`:
+
+| Token | Default | What it controls |
+| --- | --- | --- |
+| `--paper` | `#f8eee4` | page background and dot grid |
+| `--ink` | `#2c1609` | headings, body text, rules and shadows |
+| `--accent` | `#a8481c` | buttons, highlights and chart bars |
+| `--line` | `#e6d5c4` | hairlines, borders and dividers |
+| `--font` | Futura → Century Gothic | body text and controls |
+| `--serif` | American Typewriter → Rockwell | display headings |
+| `--mono` | system monospace | eyebrows, labels and figures |
+
+Change those values and the whole page follows: cards, meters, charts, focus
+rings, shadows and the background dot grid all derive from the tokens. Swap the
+font stacks for any installed family, or add a `<link>` to a web font in
+`index.html`. Product name, wordmark, footer copy and links are configured
+separately — see [Changing the header, footer and logo](#changing-the-header-footer-and-logo).
+
+Everything visual — palette, typography, spacing, radii and shadows — is
+customizable; nothing about the design is locked. It is plain CSS with no build step: edit
+`styles.css`, refresh the page.
 
 ## Privacy
 

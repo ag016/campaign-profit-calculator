@@ -50,6 +50,23 @@ npm start       # http://localhost:4178
    `config.js` (`brand.*`), not with one-off HTML edits; changing the logo should
    stay a one-line change.
 
+## Design tokens
+
+The interface is themed entirely through CSS custom properties at the top of
+`styles.css` (`:root`). Each tool has its own base palette and type pairing; both
+are documented in `README.md` as public customization points, so treat them as
+configuration rather than incidental styling.
+
+- Use `var(--paper)`, `var(--ink)`, `var(--accent)`, `var(--line)`, `var(--font)`,
+  `var(--serif)` and `var(--mono)` in rules. Do not hardcode hex values outside
+  `:root`, or a retheme will leave stray colours behind.
+- For transparency over ink, use
+  `color-mix(in srgb, var(--ink) N%, transparent)` instead of a fixed `rgba()` so
+  the tint follows the palette.
+- `--paper` and the `theme-color` meta in `index.html` must match.
+- Structure is stable; colours, fonts, radii and shadows are editable. The
+  semantic HTML, the no-network rule and the tests are not.
+
 ## Tests
 
 `node --test tests/*.test.mjs`. The suite asserts the funnel identities, a hand

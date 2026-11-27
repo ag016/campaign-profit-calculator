@@ -8,7 +8,7 @@
   "homepage": "https://bifro.ca",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bifro/campaign-profit-calculator.git"
+    "url": "https://github.com/ag016/campaign-profit-calculator.git"
   },
   "scripts": {
     "start": "npx --yes serve . -l 4178",

@@ -1,7 +1,7 @@
 export const config = {
   brand: {
     product: 'Campaign Profit',
-    logo: 'assets/bifro-logo-dark.png',
+    logo: 'assets/bifro-logo-light.png',
     logoAlt: 'Bifro',
     tagline: 'ROAS is not profit.',
     footerLine: 'Practical tools for Canadian small businesses.',
