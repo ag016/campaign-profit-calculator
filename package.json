@@ -1,0 +1,23 @@
+{
+  "name": "campaign-profit-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn ad spend, CPC, conversion rate and margin into real campaign profit, break-even ROAS and target spend.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://bifro.ca",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bifro/campaign-profit-calculator.git"
+  },
+  "scripts": {
+    "start": "npx --yes serve . -l 4178",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "verify": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {}
+}

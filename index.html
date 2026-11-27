@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campaign Profit Calculator</title>
+    <meta
+      name="description"
+      content="Turn ad spend, CPC, conversion rate and margin into real campaign profit, break-even ROAS and the spend needed to hit a target."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#160d05" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160d05'/%3E%3Cpath d='M16 40l10-12 8 7 14-17' stroke='%23fb923c' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the calculator</a>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Campaign Profit Calculator home">
+        <img
+          class="brand-logo"
+          data-config="logo"
+          src="assets/bifro-logo-dark.png"
+          alt="Bifro"
+          width="77"
+          height="28"
+        />
+        <span class="brand-product" data-config="product">Campaign Profit</span>
+      </a>
+      <a class="header-link" href="#method">How the math works</a>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">Free tool · no signup · runs offline</p>
+        <h1>ROAS is not profit.</h1>
+        <p class="lede">
+          A 3x campaign can lose money once refunds, fees and delivery costs land.
+          Put in your funnel and see the contribution, the break-even ROAS, and
+          the spend that gets you to a target.
+        </p>
+      </section>
+
+      <div class="calculator">
+        <section class="panel" aria-labelledby="input-title">
+          <div class="section-head">
+            <h2 id="input-title">This month</h2>
+            <button type="button" class="button button--ghost button--small" id="reset">
+              Reset example
+            </button>
+          </div>
+
+          <form id="profit-form" novalidate>
+            <div class="grid-2">
+              <div class="field">
+                <label for="spend">Ad spend</label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input id="spend" inputmode="decimal" autocomplete="off" value="10,000" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cpc">Cost per click</label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input id="cpc" inputmode="decimal" autocomplete="off" value="2.00" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="conversion-rate">Landing conversion rate</label>
+                <div class="input-wrap input-wrap--suffix">
+                  <input id="conversion-rate" inputmode="decimal" autocomplete="off" value="2.5" />
+                  <span class="prefix" aria-hidden="true">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="aov">Average order value</label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input id="aov" inputmode="decimal" autocomplete="off" value="200" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="margin">Gross margin</label>
+                <div class="input-wrap input-wrap--suffix">
+                  <input id="margin" inputmode="decimal" autocomplete="off" value="60" />
+                  <span class="prefix" aria-hidden="true">%</span>
+                </div>
+                <p class="hint">After delivery and fulfilment, before ads.</p>
+              </div>
+              <div class="field">
+                <label for="refund-rate">Refund rate</label>
+                <div class="input-wrap input-wrap--suffix">
+                  <input id="refund-rate" inputmode="decimal" autocomplete="off" value="5" />
+                  <span class="prefix" aria-hidden="true">%</span>
+                </div>
+                <p class="hint">Refunds and chargebacks on revenue.</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="fee-rate">Payment and platform fees</label>
+                <div class="input-wrap input-wrap--suffix">
+                  <input id="fee-rate" inputmode="decimal" autocomplete="off" value="3" />
+                  <span class="prefix" aria-hidden="true">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="target-profit">Target monthly profit <span class="optional">(optional)</span></label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input id="target-profit" inputmode="decimal" autocomplete="off" placeholder="2,000" />
+                </div>
+              </div>
+            </div>
+
+            <p class="error" id="form-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <aside class="side-panel" aria-live="polite">
+          <p class="eyebrow">Monthly result</p>
+          <p class="verdict" id="verdict">—</p>
+          <p class="hint" id="verdict-hint">Fill in the funnel to see the result.</p>
+
+          <ul class="stat-list" id="stat-list"></ul>
+
+          <p class="privacy">
+            Every number stays in this tab. No account, no email, no analytics.
+          </p>
+        </aside>
+      </div>
+
+      <section class="results" id="results" hidden aria-live="polite">
+        <article class="panel breakdown">
+          <h2>Where the revenue goes</h2>
+          <div class="waterfall" id="waterfall"></div>
+        </article>
+
+        <article class="panel">
+          <h2>If you scale the spend</h2>
+          <p class="hint">
+            Same CPC, conversion rate and order value. Real auctions rarely stay
+            this cooperative, so treat the far column as arithmetic, not a plan.
+          </p>
+          <div class="table-wrap">
+            <table class="scale-table" id="scale-table">
+              <thead>
+                <tr>
+                  <th scope="col">Spend</th>
+                  <th scope="col">Orders</th>
+                  <th scope="col">Revenue</th>
+                  <th scope="col">Profit</th>
+                  <th scope="col">ROAS</th>
+                  <th scope="col">CAC</th>
+                </tr>
+              </thead>
+              <tbody id="scale-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel target" id="target-panel" hidden>
+          <h2>To hit your target profit</h2>
+          <p class="target-value" id="target-value"></p>
+          <p class="hint" id="target-hint"></p>
+        </article>
+
+        <div id="warnings"></div>
+        <div class="result-actions">
+          <button type="button" class="button button--ghost" id="print">Print / save PDF</button>
+        </div>
+      </section>
+
+      <section class="method" id="method">
+        <h2>How the math works</h2>
+        <div class="method-grid">
+          <div>
+            <h3>1. The funnel</h3>
+            <p>clicks = spend ÷ CPC · orders = clicks × conversion rate · revenue = orders × AOV.</p>
+          </div>
+          <div>
+            <h3>2. Net revenue</h3>
+            <p>Refunds come off the top. COGS and payment fees are percentages of what survives.</p>
+          </div>
+          <div>
+            <h3>3. Contribution</h3>
+            <p>Profit = net revenue − COGS − fees − ad spend. That is the only number that pays rent.</p>
+          </div>
+          <div>
+            <h3>4. Break-even</h3>
+            <p>
+              Break-even ROAS = 1 ÷ [(1 − refund rate) × (margin − fee rate)]. Below
+              it, every extra sale loses money.
+            </p>
+          </div>
+        </div>
+        <p class="muted">
+          This is a unit-economics model, not a forecast. It assumes orders,
+          refunds and fees scale linearly with spend and ignores repeat purchases,
+          seasonality and creative fatigue.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="footer-brand" href="https://bifro.ca" rel="noopener" aria-label="Bifro">
+          <img
+            class="footer-logo"
+            data-config="logo"
+            src="assets/bifro-logo-dark.png"
+            alt="Bifro"
+            width="88"
+            height="32"
+          />
+        </a>
+        <div class="footer-copy">
+          <p data-config="footer-line">Practical tools for Canadian small businesses.</p>
+          <p class="footer-meta">
+            © <span data-config="year">2026</span>
+            <span data-config="company">Bifro Tech Inc.</span> ·
+            <a href="https://bifro.ca" rel="noopener">bifro.ca</a> ·
+            <a href="mailto:info@bifro.ca">info@bifro.ca</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        A model, not a forecast. Verify the inputs against your own account and
+        payment data before committing budget.
+      </p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
